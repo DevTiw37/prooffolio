@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofFolio — Devesh Tiwari | Open Agentic Portfolio &amp; Live Verifier</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="pill">Open Agentic Web · MVP Spec 0.3 Compliant</span>
+      <h1>Devesh Tiwari — ProofFolio</h1>
+      <p class="subtitle">
+        Entry-Level Data Scientist, ML Engineer &amp; Full-Stack Developer · Bengaluru, India
+      </p>
+      <p class="lead">
+        Built for both human recruiters and visiting AI agents. Probe live deployments in real time, inspect verified credentials and honest engineering limits, or reserve an interview slot.
+      </p>
+      <div class="hero-links">
+        <a href="#assistant" class="btn-primary">Ask the ProofFolio Agent ↓</a>
+        <a href="https://github.com/DevTiw37" target="_blank" rel="noopener" class="btn-secondary">GitHub (@DevTiw37) ↗</a>
+        <a href="./agent-manifest.json" target="_blank" rel="noopener" class="btn-secondary">agent-manifest.json</a>
+        <a href="./prooffolio.network.json" target="_blank" rel="noopener" class="btn-secondary">prooffolio.network.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-labelledby="credentials-heading">
+      <h2 id="credentials-heading">Verified Experience &amp; Certifications</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Experience &amp; Education</h3>
+          <ul class="clean-list">
+            <li><strong>Web Developer Intern — InAmigos Foundation (IAF)</strong> (Sep–Oct 2026) · Responsive front-end UX/UI architecture.</li>
+            <li><strong>Data Structures &amp; Algorithms Intern — GeeksforGeeks</strong> (Nov 2025–Feb 2026) · 12-week intensive DSA optimization (trees, graphs, DP).</li>
+            <li><strong>B.Tech in Computer Science &amp; Engineering — SIRTE, Bhopal</strong> (2021–2025, CGPA 7.03/10) · RAEMPS 2025 CSE technical paper presenter.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Verified Certifications</h3>
+          <ul class="clean-list">
+            <li><strong>OCI 2025 Certified Data Science Professional</strong> · Oracle University (ID: <code>3227368520CI25DSOCP</code>)</li>
+            <li><strong>OCI 2025 Certified AI Foundations Associate</strong> · Oracle University (ID: <code>3227368520CI25AICFA</code>)</li>
+            <li><strong>Power BI Data Analyst Path (PL-300T00-A)</strong> · Microsoft Learn</li>
+            <li><strong>DSA Program Completion</strong> · GeeksforGeeks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="projects-heading">Live-Verifiable Projects</h2>
+          <p class="muted">Click <strong>Run Live Probe</strong> on any card—or ask the ProofFolio Agent below—to measure real-time HTTP reachability and GitHub repository metadata.</p>
+        </div>
+      </div>
+      <div id="projects-grid" class="grid-2"></div>
+    </section>
+
+    <section class="section" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Interview Availability &amp; Direct Booking</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Open 30-Minute Slots (IST)</h3>
+          <ul id="slots-list" class="slots-list"></ul>
+          <h3 class="sub-h3">Session Bookings</h3>
+          <ul id="bookings-list" class="bookings-list"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Direct Booking Form (Human Fallback)</h3>
+          <form id="manual-booking-form" class="booking-form">
+            <label>Recruiter / Hiring Manager Name
+              <input type="text" name="recruiterName" placeholder="Priya Nair" required />
+            </label>
+            <label>Company
+              <input type="text" name="company" placeholder="Acme AI" required />
+            </label>
+            <label>Work Email
+              <input type="email" name="recruiterEmail" placeholder="priya@acme.ai" required />
+            </label>
+            <label>Role Title
+              <input type="text" name="roleTitle" placeholder="Junior Data Scientist / ML Engineer" required />
+            </label>
+            <label>Select Open Slot
+              <select id="slot-select" name="slotId" required></select>
+            </label>
+            <button type="submit" class="btn-primary">Reserve Slot Directly</button>
+            <p id="booking-feedback" class="feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ProofFolio Agent</h2>
+      <p>Query Devesh's verified skills, trigger live browser probes against deployed projects, or schedule an interview through our 3-agent Neuro SAN network.</p>
+      <p class="assistant-note">Your messages and the page data read by the agents are sent directly from your browser to the LLM provider you configure below (Bring-Your-Own-Key). You explicitly confirm any interview booking before it runs.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>ProofFolio · Built for the Open Agentic Web Challenge · Static HTTPS + CORS + Client-Side Browser Runtime</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "prooffolio",
+      "front_man": "prooffolio_concierge",
+      "aliases": [
+        "prooffolio",
+        "prooffolio_concierge"
+      ],
+      "url": "prooffolio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "brand": "ProofFolio - Devesh Tiwari",
+  "networks": [
+    {
+      "name": "prooffolio",
+      "front_man": "prooffolio_concierge",
+      "hocon": "./prooffolio.network.json",
+      "description": "Verify Devesh Tiwari's live projects, credentials, and honest engineering limits, or schedule a recruiter interview.",
+      "tags": [
+        "agentified-website",
+        "portfolio-verifier",
+        "recruiting"
+      ],
+      "sample_queries": [
+        "Verify DataWatch live right now and summarize its architecture and test coverage.",
+        "Compare Devesh's Data Science and ML projects with their honest limits.",
+        "What certifications and internships does Devesh have?",
+        "Show open interview slots and book Thursday 11:00 AM IST for Priya Nair at Acme AI (priya@acme.ai) for an ML Engineer role.",
+        "Can you negotiate salary or send me private government ID documents?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Publishes ProofFolio for visitor and external caller-agent inspection; initiates no outbound peer network calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "prooffolio",
+    "front_man": "prooffolio_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "prooffolio",
+        "front_man": "prooffolio_concierge",
+        "aliases": [
+          "prooffolio",
+          "prooffolio_concierge"
+        ],
+        "url": "prooffolio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_portfolio_state",
+      "verify_live_project",
+      "book_interview"
+    ]
+  }
+}
